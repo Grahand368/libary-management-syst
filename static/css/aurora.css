@@ -2641,29 +2641,71 @@ textarea::placeholder {
 
 /* Primary submit button */
 .auth__submit-btn {
-  height: 52px;
-  font-size: 15px;
-  font-weight: 600;
-  gap: 8px;
-  background: linear-gradient(135deg, #1e293b 0%, #3730a3 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(212, 175, 55, 0.20);
-  border-radius: 12px;
-  padding: 0 24px;
-  cursor: pointer;
+    position: relative;
+    height: 56px;
+    font-size: 15px;
+    font-weight: 700;
+    gap: 10px;
+    background: linear-gradient(135deg, #1e293b 0%, #3730a3 40%, #0f766e 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 0 28px;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+.auth__submit-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
 .auth__submit-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(55, 48, 163, 0.38);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(15, 118, 110, 0.4);
 }
+
+.auth__submit-btn:hover::before {
+    opacity: 1;
+}
+
+.auth__submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.3);
+}
+
 .auth__submit-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.30);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.5), 0 0 0 6px rgba(15, 118, 110, 0.2);
 }
+
 .auth__submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.auth__submit-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.auth__submit-btn span {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
 }
 
 /* Footer */
@@ -4301,42 +4343,71 @@ body.admin-dashboard {
 
 /* ---------- Submit Button ---------- */
 .auth__submit-btn {
-    height: 52px;
+    position: relative;
+    height: 56px;
     font-size: 15px;
-    font-weight: 600;
-    gap: 8px;
-    background: linear-gradient(135deg, #1e293b 0%, #3730a3 100%);
+    font-weight: 700;
+    gap: 10px;
+    background: linear-gradient(135deg, #1e293b 0%, #3730a3 40%, #0f766e 100%);
     color: #FFFFFF;
-    border: 1px solid rgba(212, 175, 55, 0.20);
-    border-radius: 12px;
-    padding: 0 24px;
+    border: none;
+    border-radius: 14px;
+    padding: 0 28px;
     cursor: pointer;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth__submit-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .auth__submit-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(55, 48, 163, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(15, 118, 110, 0.4);
+}
+
+.auth__submit-btn:hover::before {
+    opacity: 1;
+}
+
+.auth__submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.3);
 }
 
 .auth__submit-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.3);
+    box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.5), 0 0 0 6px rgba(15, 118, 110, 0.2);
 }
 
 .auth__submit-btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
 }
 
 .auth__submit-btn svg {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.auth__submit-btn span {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
 }
 
 /* ---------- Footer ---------- */
